@@ -1,0 +1,30 @@
+plugins {
+    id 'com.github.johnrengelman.shadow' version '7.1.2'
+    id("java")
+}
+
+group = "fr.example"
+version = "1.0-SNAPSHOT"
+
+repositories {
+    maven { url "https://oss.sonatype.org/content/repositories/snapshots" }
+    maven { url 'https://jitpack.io' }
+    maven { url = 'https://repo.codemc.io/repository/maven-snapshots/' }
+    maven {
+        name = 'papermc'
+        url = 'https://repo.papermc.io/repository/maven-public/'
+    }
+    maven { url "https://repo.dmulloy2.net/repository/public/" }
+    mavenCentral()
+    mavenLocal()
+}
+
+dependencies {
+    compileOnly 'org.spigotmc:spigot:1.8.8-R0.1-SNAPSHOT'
+    compileOnly files ('libs/UHC-1.0-all.jar')
+    implementation 'fr.minuskube.inv:smart-invs:1.2.7'
+}
+
+tasks.test {
+    useJUnitPlatform()
+}
